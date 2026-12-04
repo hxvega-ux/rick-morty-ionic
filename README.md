@@ -2,9 +2,11 @@
 
 Aplicación móvil híbrida desarrollada con **Ionic** y **Angular** que consume la API pública de *Rick and Morty* para mostrar un listado paginado de personajes, filtrado en tiempo real por nombre y una vista detallada de cada personaje.
 
+- **Aplicación desplegada en vivo:** https://hxvega-ux.github.io/rick-morty-ionic/characters
+
 ## API Seleccionada
 - **Nombre:** The Rick and Morty API
-- **Documentación y Base URL:** `https://rickandmortyapi.com`
+
 
 ## Estructura del Proyecto
 - `src/app/models/character.model.ts`: Interfaces TypeScript (`ApiInfo`, `ApiResponse`, `Character`) para el tipado estricto de las respuestas JSON.
@@ -15,7 +17,7 @@ Aplicación móvil híbrida desarrollada con **Ionic** y **Angular** que consume
 ## Pasos para Ejecutar el Proyecto
 1. Clonar el repositorio:
    ```bash
-   git clone <URL_DE_TU_REPOSITORIO>
+   git clone https://github.com/hxvega-ux/rick-morty-ionic/settings/pages
    ```
 2. Entrar a la carpeta del proyecto e instalar dependencias:
    ```bash
