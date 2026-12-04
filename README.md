@@ -17,7 +17,7 @@ Aplicación móvil híbrida desarrollada con **Ionic** y **Angular** que consume
 ## Pasos para Ejecutar el Proyecto
 1. Clonar el repositorio:
    ```bash
-   git clone https://github.com/hxvega-ux/rick-morty-ionic/settings/pages
+   git clone https://github.com/hxvega-ux/rick-morty-ionic
    ```
 2. Entrar a la carpeta del proyecto e instalar dependencias:
    ```bash
