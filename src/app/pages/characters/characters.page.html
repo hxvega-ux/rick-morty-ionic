@@ -1,0 +1,33 @@
+<ion-header>
+  <ion-toolbar color="dark">
+    <ion-title>Rick & Morty API</ion-title>
+  </ion-toolbar>
+  <ion-toolbar color="dark">
+    <ion-searchbar
+      placeholder="Buscar personaje..."
+      [debounce]="400"
+      (ionInput)="onSearch($event)">
+    </ion-searchbar>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <ion-list>
+    <ion-item *ngFor="let char of characters()" [routerLink]="['/character-detail', char.id]" detail>
+      <ion-avatar slot="start">
+        <img [src]="char.image" [alt]="char.name" />
+      </ion-avatar>
+      <ion-label>
+        <h2><strong>{{ char.name }}</strong></h2>
+        <p>{{ char.species }} • {{ char.gender }}</p>
+      </ion-label>
+      <ion-badge slot="end" [color]="char.status === 'Alive' ? 'success' : char.status === 'Dead' ? 'danger' : 'medium'">
+        {{ char.status }}
+      </ion-badge>
+    </ion-item>
+  </ion-list>
+
+  <ion-infinite-scroll (ionInfinite)="loadMore($event)" [disabled]="currentPage >= totalPages">
+    <ion-infinite-scroll-content loadingText="Cargando más personajes..."></ion-infinite-scroll-content>
+  </ion-infinite-scroll>
+</ion-content>

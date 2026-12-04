@@ -1,0 +1,51 @@
+<ion-header>
+  <ion-toolbar color="dark">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/characters"></ion-back-button>
+    </ion-buttons>
+    <ion-title>{{ character()?.name || 'Cargando...' }}</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <div *ngIf="!character()" class="ion-text-center ion-padding">
+    <ion-spinner name="crescent"></ion-spinner>
+  </div>
+
+  <ion-card *ngIf="character() as char">
+    <img [src]="char.image" [alt]="char.name" style="width: 100%; max-height: 350px; object-fit: cover;" />
+    <ion-card-header>
+      <ion-card-subtitle>{{ char.species }} — {{ char.status }}</ion-card-subtitle>
+      <ion-card-title>{{ char.name }}</ion-card-title>
+    </ion-card-header>
+
+    <ion-card-content>
+      <ion-list lines="full">
+        <ion-item>
+          <ion-label>
+            <h3>Género</h3>
+            <p>{{ char.gender }}</p>
+          </ion-label>
+        </ion-item>
+        <ion-item>
+          <ion-label>
+            <h3>Origen</h3>
+            <p>{{ char.origin.name }}</p>
+          </ion-label>
+        </ion-item>
+        <ion-item>
+          <ion-label>
+            <h3>Última ubicación conocida</h3>
+            <p>{{ char.location.name }}</p>
+          </ion-label>
+        </ion-item>
+        <ion-item>
+          <ion-label>
+            <h3>Apariciones</h3>
+            <p>{{ char.episode.length }} episodios</p>
+          </ion-label>
+        </ion-item>
+      </ion-list>
+    </ion-card-content>
+  </ion-card>
+</ion-content>
